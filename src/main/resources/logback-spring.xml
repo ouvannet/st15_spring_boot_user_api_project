@@ -1,0 +1,26 @@
+<configuration>
+
+  <!-- Use Spring Boot properties -->
+  <property name="LOG_DB_URL" value="jdbc:postgresql://localhost:5433/java_project" />
+  <property name="LOG_DB_USER" value="postgres" />
+  <property name="LOG_DB_PASSWORD" value="123" />
+
+  <property name="TG_TOKEN" value="5826766314:AAHRNyx7RjeemSFEMCURl7w19AaJLEfcoeU" />
+  <property name="TG_CHAT_ID" value="5379652564" />
+  <property name="TG_LEVEL" value="ERROR" />
+
+  <!-- Custom Database/Telegram appender removed to avoid startup errors when the
+       custom appender class is not present. Re-add a working appender here if
+       you implement `com.example.demo.logging.DatabaseTelegramAppender`. -->
+
+  <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <root level="INFO">
+    <appender-ref ref="STDOUT" />
+    <appender-ref ref="ASYNC_DB_TG" />
+  </root>
+</configuration>
